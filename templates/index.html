@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personality Trait Classification</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <main class="container">
+        <header class="header">
+            <h1>Personality AI</h1>
+            <p>Discover the Big Five personality trait hidden in your text using Machine Learning.</p>
+        </header>
+
+        <section class="card glass">
+            <div class="input-group">
+                <label for="text-input">Enter your text below:</label>
+                <textarea id="text-input" placeholder="E.g., I love trying out new ideas and exploring art... (Write a few sentences about your habits, feelings, or how you interact with others.)" rows="6"></textarea>
+            </div>
+            
+            <button id="analyze-btn" class="btn-primary">
+                <span>Analyze Text</span>
+                <svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing linguistic patterns...</p>
+            </div>
+            
+            <div id="error-message" class="hidden error"></div>
+        </section>
+
+        <section id="results" class="results-container hidden glass">
+            <h2>Dominant Trait: <span id="primary-trait" class="highlight">Conscientiousness</span></h2>
+            
+            <div class="trait-bars">
+                <!-- Trait bars will be injected dynamically via JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
